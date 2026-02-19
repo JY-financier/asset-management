@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: hsl(240 10% 3.9%);
+  --color-foreground: hsl(0 0% 98%);
+
+  --color-card: hsl(240 10% 3.9%);
+  --color-card-foreground: hsl(0 0% 98%);
+
+  --color-popover: hsl(240 10% 3.9%);
+  --color-popover-foreground: hsl(0 0% 98%);
+
+  --color-primary: hsl(0 0% 98%);
+  --color-primary-foreground: hsl(240 5.9% 10%);
+
+  --color-secondary: hsl(240 3.7% 15.9%);
+  --color-secondary-foreground: hsl(0 0% 98%);
+
+  --color-muted: hsl(240 3.7% 15.9%);
+  --color-muted-foreground: hsl(240 5% 64.9%);
+
+  --color-accent: hsl(240 3.7% 15.9%);
+  --color-accent-foreground: hsl(0 0% 98%);
+
+  --color-destructive: hsl(0 62.8% 30.6%);
+  --color-destructive-foreground: hsl(0 0% 98%);
+
+  --color-border: hsl(240 3.7% 15.9%);
+  --color-input: hsl(240 3.7% 15.9%);
+  --color-ring: hsl(240 4.9% 83.9%);
+}
+
+/* Base Styles */
+body {
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  border-color: var(--color-border);
+}
+
+* {
+  border-color: var(--color-border);
+}
+
+/* Custom Components - Using standard CSS to avoid @utility naming constraints */
+.glass-card {
+  background-color: rgb(24 24 27 / 0.5);
+  /* zinc-900 / 50% */
+  backdrop-filter: blur(24px);
+  /* blur-xl */
+  border-width: 1px;
+  border-color: rgb(255 255 255 / 0.1);
+  /* white/10 */
+  box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+  /* shadow-xl */
+  border-radius: 1rem;
+  /* rounded-2xl */
+}
+
+.input-field {
+  width: 100%;
+  background-color: rgb(39 39 42 / 0.5);
+  /* zinc-800 / 50% */
+  border-width: 1px;
+  border-color: rgb(255 255 255 / 0.1);
+  border-radius: 0.75rem;
+  /* rounded-xl */
+  padding-left: 1rem;
+  padding-right: 1rem;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+  color: white;
+  transition-property: all;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+
+.input-field:focus {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px rgb(59 130 246 / 0.5);
+  /* ring-blue-500/50 */
+}
+
+.input-field::placeholder {
+  color: rgb(113 113 122);
+  /* zinc-500 */
+}
+
+.btn-primary {
+  width: 100%;
+  background-color: rgb(37 99 235);
+  /* blue-600 */
+  color: white;
+  font-weight: 600;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+  border-radius: 0.75rem;
+  /* rounded-xl */
+  transition-property: all;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+  box-shadow: 0 10px 15px -3px rgb(59 130 246 / 0.2), 0 4px 6px -4px rgb(59 130 246 / 0.2);
+  /* shadow-blue-500/20 */
+}
+
+.btn-primary:hover {
+  background-color: rgb(59 130 246);
+  /* blue-500 */
+}
+
+.btn-primary:active {
+  transform: scale(0.95);
+}
